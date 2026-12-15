@@ -1,0 +1,20 @@
+---docker image push to azure container registry---
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - script: echo "Hello Azure DevOps"
+    displayName: 'First Pipeline'
+
+  - script: |
+      echo "Building application"
+      echo "Build completed successfully"
+    displayName: 'Build Application'
+
+  - script: |
+      echo "Running tests"
+      echo "Tests completed"
+    displayName: 'Run Tests'
