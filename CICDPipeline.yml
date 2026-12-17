@@ -1,0 +1,20 @@
+Name	 : Docker CI/CD Build and Push Automation Pipeline
+On  	 :
+Push	 :
+Branches : ["Main"]
+Jobs	 :
+Build & Push Job:
+Runs-on  : ubuntu-latest
+Steps    :
+-Name	 :step 1 - Checkout Repository Source Code
+ Uses	 :actions/checkout@v4
+-Name	 :step 2 - Authenticate and log into acr 
+ Uses	 :azure/docker-login@v1
+ with	 :
+ 	  Login-server : regacr.azurecr.io
+	  Username     : ${{ secrets.RegACR}}
+	  Password     : ${{ secrets.FBdGpAHpGmKT3rXejsbzwveANsz4r7nI3G4U3ILdzFhqmqcvFwMzJQQJ99CLACy6S7REqg7NAAACAZCRMw3W}}
+-Name	 :step 3 - Build Docker Image and push to acr
+ run     :
+docker build -t reg1234.azurecr.io/my-custom-app:v1 Devops/DockerCICDPipeline/
+docker push reg1234.azurecr.io/my-custom-app:v1
