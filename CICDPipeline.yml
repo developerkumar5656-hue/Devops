@@ -16,5 +16,5 @@ Steps    :
 	  Password     : ${{ secrets.FBdGpAHpGmKT3rXejsbzwveANsz4r7nI3G4U3ILdzFhqmqcvFwMzJQQJ99CLACy6S7REqg7NAAACAZCRMw3W}}
 -Name	 :step 3 - Build Docker Image and push to acr
  run     :
-docker build -t reg1234.azurecr.io/my-custom-app:v1 Devops/DockerCICDPipeline/
-docker push reg1234.azurecr.io/my-custom-app:v1
+docker build -t regacr.azurecr.io/my-custom-app:v1 Devops/DockerCICDPipeline/
+docker push regacr.azurecr.io/my-custom-app:v1
